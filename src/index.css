@@ -366,6 +366,231 @@
     pointer-events: none;
     z-index: 0;
   }
+
+  /* Claude Code Style Terminal */
+  .claude-terminal {
+    background: linear-gradient(145deg, #1e1e2e 0%, #181825 100%);
+    border-radius: 16px;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.3),
+      0 10px 30px -5px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Fira Code', monospace;
+  }
+
+  .claude-terminal-header {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+  }
+
+  .claude-terminal-controls {
+    display: flex;
+    gap: 9px;
+  }
+
+  .claude-control-btn {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+
+  .claude-control-btn.close {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .claude-control-btn.minimize {
+    background: linear-gradient(135deg, #ffd93d 0%, #f0c929 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .claude-control-btn.maximize {
+    background: linear-gradient(135deg, #6bcb77 0%, #5ab565 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .claude-terminal-title {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    flex: 1;
+    text-align: center;
+    margin-right: 50px;
+  }
+
+  .claude-terminal-body {
+    padding: 28px 24px 24px;
+    min-height: 220px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 100%);
+  }
+
+  .claude-terminal-line {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 34px;
+    font-weight: 600;
+    color: #f5f5f5;
+    line-height: 1.2;
+  }
+
+  .claude-prompt {
+    color: #89dceb;
+    font-weight: 600;
+  }
+
+  .claude-at {
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+  }
+
+  .claude-host {
+    color: #cba6f7;
+    font-weight: 600;
+  }
+
+  .claude-prompt-symbol {
+    color: #a6e3a1;
+    font-weight: 600;
+  }
+
+  .claude-typed-text {
+    color: #f5f5f5;
+  }
+
+  .claude-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    background: #f5f5f5;
+    border-radius: 1px;
+    animation: claude-blink 1s step-end infinite;
+    box-shadow: 0 0 8px rgba(245, 245, 245, 0.5);
+  }
+
+  @keyframes claude-blink {
+    0%, 45% { opacity: 1; }
+    50%, 95% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  .claude-terminal-output {
+    margin-top: 28px;
+    animation: fade-in 0.8s ease-out forwards;
+  }
+
+  .claude-output-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 20px;
+  }
+
+  .claude-output-description {
+    font-size: 16px;
+  }
+
+  .claude-output-icon {
+    color: #f9e2af;
+    font-weight: 600;
+  }
+
+  .claude-output-text {
+    color: #cdd6f4;
+    font-weight: 500;
+  }
+
+  .claude-output-text-muted {
+    color: rgba(205, 214, 244, 0.65);
+  }
+
+  .claude-command-row {
+    margin-top: 32px;
+  }
+
+  .claude-command-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .claude-command-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .claude-command-prompt {
+    color: #a6e3a1;
+    font-weight: 600;
+  }
+
+  .claude-command-text {
+    color: #89b4fa;
+    font-weight: 500;
+  }
+
+  .claude-command-arrow {
+    color: #f38ba8;
+    font-weight: 600;
+    transition: transform 0.25s ease;
+  }
+
+  .claude-command-link:hover .claude-command-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Responsive adjustments for Claude Code terminal */
+  @media (max-width: 768px) {
+    .claude-terminal {
+      width: 90vw;
+    }
+
+    .claude-terminal-line {
+      font-size: 26px;
+      flex-wrap: wrap;
+    }
+
+    .claude-terminal-body {
+      padding: 20px 16px;
+    }
+
+    .claude-terminal-output {
+      margin-top: 20px;
+    }
+
+    .claude-output-line {
+      font-size: 17px;
+    }
+
+    .claude-output-description {
+      font-size: 14px;
+    }
+
+    .claude-command-link {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  }
 }
 
 /* Scrollbar styling */
