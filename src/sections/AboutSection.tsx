@@ -1,8 +1,13 @@
-import { skills, services } from '../data/aboutData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function AboutSection() {
   const { isVisible, elementRef } = useScrollReveal({ threshold: 0.1 });
+
+  const stats = [
+    { number: '500+', label: '代码提交' },
+    { number: '10+', label: '项目经历' },
+    { number: '10+', label: '技术文章' }
+  ];
 
   return (
     <section id="about" className="py-32 px-6 bg-gradient-to-br from-white via-blue-50 to-purple-50 dark:from-black dark:via-neutral-950 dark:to-neutral-950">
@@ -13,54 +18,55 @@ export default function AboutSection() {
             isVisible ? 'is-visible' : ''
           }`}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-center mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-center mb-4 text-gray-900 dark:text-white">
             关于我
           </h2>
-          <div className="text-center mb-6">
-            <p className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+          <p className="text-center text-gray-300 dark:text-gray-700 text-2xl mb-8">
+            ---
+          </p>
+          <p className="text-2xl md:text-3xl text-center text-gray-900 dark:text-white mb-8">
+            用代码书写故事，用架构诠释美学
+          </p>
+
+          <div className="max-w-3xl mx-auto mb-16">
+            <h3 className="text-2xl font-semibold mb-6 text-gray-900 dark:text-white">
               欧翔铭
+            </h3>
+            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              后端开发 / 技术创作者 / 开源贡献者
             </p>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto dark:text-gray-400">
-              我是一名后端开发者，专注于构建高性能、可扩展的服务端应用。
-              擅长使用 Golang、Java、Python 等技术栈，专注于微服务架构设计与性能优化。
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+              我是一位专注于后端技术栈的开发者，拥有深厚的系统架构设计经验。
+              从微服务架构到分布式系统，从数据库优化到缓存策略，
+              我致力于构建高可用、高性能的后端系统。
+              技术不仅是工具，更是表达思想的媒介。
+              我相信每一行代码都有其独特的故事，每一次架构设计都是工程与艺术的对话。
+              我的使命就是构建那些既优雅又高效的系统，让用户在使用中感受到技术与价值的完美结合。
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mb-20 card-3d-perspective">
-            {services.map((service, index) => (
+          <div className="grid grid-cols-3 gap-8 mb-16">
+            {stats.map((stat, index) => (
               <div
                 key={index}
-                className="service-card card-3d-transform rounded-2xl p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-neutral-900 dark:to-neutral-950 hover:shadow-xl transition-all duration-300 border border-transparent hover:border-blue-200 dark:hover:border-indigo-800"
+                className="text-center"
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-                <p className="text-gray-500 dark:text-gray-400">{service.description}</p>
+                <div className="text-4xl md:text-5xl font-semibold text-gray-900 dark:text-white mb-2">
+                  {stat.number}
+                </div>
+                <div className="text-gray-600 dark:text-gray-400">
+                  {stat.label}
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="max-w-2xl mx-auto">
-            <h3 className="text-2xl font-semibold mb-8 text-center">技能专长</h3>
-            <div className="space-y-6">
-              {skills.map((skill, index) => (
-                <div key={index} className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="font-medium">{skill.name}</span>
-                    <span className="text-gray-500 dark:text-gray-400">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden dark:bg-neutral-800">
-                    <div
-                      className="h-full skill-bar rounded-full transition-all duration-1000 ease-out"
-                      style={{
-                        width: isVisible ? `${skill.level}%` : '0%',
-                        transitionDelay: `${index * 100 + 500}ms`
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="max-w-3xl mx-auto text-center">
+            <blockquote className="text-xl md:text-2xl text-gray-700 dark:text-gray-300 italic mb-4">
+              "编程是一种创造的行为，它让我们学会用更严谨的逻辑思考这个世界。"
+            </blockquote>
+            <p className="text-gray-500 dark:text-gray-500">— 欧翔铭</p>
           </div>
         </div>
       </div>
