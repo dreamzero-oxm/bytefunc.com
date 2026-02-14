@@ -4,8 +4,8 @@ export default function FooterSection() {
   const { isVisible, elementRef } = useScrollReveal({ threshold: 0.1 });
 
   return (
-    <footer id="contact" className="py-32 px-6 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-black dark:to-neutral-900">
-      <div ref={elementRef} className={`max-w-7xl mx-auto relative z-10 scroll-reveal ${isVisible ? 'is-visible' : ''}`}>
+    <footer id="contact" className="min-h-screen px-6 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-black dark:to-neutral-900 flex flex-col justify-end pb-8">
+      <div ref={elementRef} className={`max-w-7xl mx-auto w-full relative z-10 scroll-reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* 左侧 - 主要联系方式 */}
           <div className="space-y-8 text-center lg:text-left">
@@ -86,6 +86,13 @@ export default function FooterSection() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* 备案号 */}
+      <div className="max-w-7xl mx-auto w-full text-center mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <p className="text-sm text-gray-500 dark:text-gray-500">
+          粤ICP备2025480966号-2
+        </p>
       </div>
     </footer>
   );

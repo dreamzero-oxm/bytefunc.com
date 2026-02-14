@@ -1,7 +1,61 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useState, useEffect } from 'react';
 
 export default function HeroSection() {
   const { isVisible, elementRef } = useScrollReveal({ threshold: 0.1 });
+
+  // 打字机动画状态
+  const [bytefuncText, setBytefuncText] = useState('');
+  const [studioText, setStudioText] = useState('');
+
+  useEffect(() => {
+    const bytefuncFullText = 'Bytefunc';
+    const studioFullText = 'Studio';
+    const typingSpeed = 100;
+    const deleteSpeed = 50;
+    const pauseAfterTyping = 2000;
+    const pauseBeforeRestart = 500;
+
+    const phaseRef = { current: 'typing' };
+    const bytefuncIndexRef = { current: 0 };
+    const studioIndexRef = { current: 0 };
+
+    const animate = () => {
+      if (phaseRef.current === 'typing') {
+        if (bytefuncIndexRef.current < bytefuncFullText.length) {
+          bytefuncIndexRef.current++;
+          setBytefuncText(bytefuncFullText.slice(0, bytefuncIndexRef.current));
+          setTimeout(animate, typingSpeed);
+        } else if (studioIndexRef.current < studioFullText.length) {
+          studioIndexRef.current++;
+          setStudioText(studioFullText.slice(0, studioIndexRef.current));
+          setTimeout(animate, typingSpeed);
+        } else {
+          phaseRef.current = 'deleting';
+          setTimeout(animate, pauseAfterTyping);
+        }
+      } else {
+        if (studioIndexRef.current > 0) {
+          studioIndexRef.current--;
+          setStudioText(studioFullText.slice(0, studioIndexRef.current));
+          setTimeout(animate, deleteSpeed);
+        } else if (bytefuncIndexRef.current > 0) {
+          bytefuncIndexRef.current--;
+          setBytefuncText(bytefuncFullText.slice(0, bytefuncIndexRef.current));
+          setTimeout(animate, deleteSpeed);
+        } else {
+          phaseRef.current = 'typing';
+          setTimeout(() => {
+            bytefuncIndexRef.current = 0;
+            studioIndexRef.current = 0;
+            animate();
+          }, pauseBeforeRestart);
+        }
+      }
+    };
+
+    animate();
+  }, []);
 
   return (
     <section className="min-h-screen flex items-center px-6 py-20 relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-purple-50 dark:from-black dark:via-neutral-950 dark:to-neutral-950">
@@ -30,8 +84,10 @@ export default function HeroSection() {
               </div>
 
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Bytefunc<br />
-                <span className="gradient-text">Studio</span>
+                {bytefuncText}
+                <span className="typing-cursor ml-1"></span>
+                <br />
+                <span className="gradient-text">{studioText}</span>
               </h1>
 
               <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">

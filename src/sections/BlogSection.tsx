@@ -48,7 +48,7 @@ export default function BlogSection() {
     async function loadPosts() {
       try {
         setLoading(true);
-        const data = await fetchBlogPosts(8); // 获取更多文章用于列表展示
+        const data = await fetchBlogPosts(4); // 获取更多文章用于列表展示
         setPosts(data);
         setError(null);
       } catch (err) {
